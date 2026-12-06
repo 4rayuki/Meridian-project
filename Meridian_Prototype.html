@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meridian · Capability Cockpit</title>
+<style>
+:root{--ink:#10222a;--mut:#5b6b73;--line:#dde5e8;--bg:#f6f8f8;--t:#0f7c7c;--a:#c98a00;--r:#b3402f}
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:0 28px;display:flex;gap:28px;align-items:center;height:56px}
+header b{font-size:15px;letter-spacing:.02em}header b span{color:var(--t)}
+nav{display:flex;gap:4px;height:100%}nav button{border:0;background:none;padding:0 14px;font:inherit;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent}
+nav button.on{color:var(--ink);border-color:var(--t);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:28px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 20px;max-width:760px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.row{display:grid;grid-template-columns:200px 1fr 56px 92px;gap:12px;align-items:center;padding:9px 8px;border-radius:8px;cursor:pointer}
+.row:hover,.row.on{background:#eef5f5}.bar{height:10px;background:#e8eef0;border-radius:5px}.bar i{display:block;height:100%;border-radius:5px;background:var(--t)}
+.bd{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid;text-align:center;white-space:nowrap}
+.b-T{background:var(--t);color:#fff;border-color:var(--t)}.b-I{color:var(--a);border-color:var(--a)}.b-A{color:var(--mut);border:1px dashed var(--mut)}
+.k{font-size:12px;color:var(--mut)}.big{font-size:30px;font-weight:700;line-height:1.1}
+button.p{background:var(--t);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer;margin-top:12px}
+.sl{display:grid;grid-template-columns:220px 1fr 60px;gap:12px;align-items:center;margin:10px 0}input[type=range]{width:100%;accent-color:var(--t)}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0 6px;background:#e8eef0}.stack div{height:100%;transition:width .2s}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut)}.leg s{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;text-decoration:none}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--mut);font-weight:500;font-size:12px}
+.pl{padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer;background:#fff}.pl.on{border-color:var(--t);background:#eef5f5}
+.ok{border-left:3px solid var(--t);padding:6px 12px;background:#eef5f5;margin:8px 0}.no{border-left:3px solid var(--r);padding:6px 12px;background:#fbf0ee;margin:8px 0}
+.note{background:#fff7e0;border:1px solid #ecd48a;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.g{color:#0a7a3d;font-weight:600}.rd{color:var(--r);font-weight:600}
+</style>
+<header><b>MERIDIAN <span>· Capability Cockpit</span></b><nav id="nav"></nav><span class="k" style="margin-left:auto">Director of Human Capital · synthetic data</span></header>
+<main id="m"></main>
+<script>
+const F=[
+["Field Metering & Manual Ops",6000,70,"T","Measured: task mapping (4 of 5 core activities automated by AMI/IoT) plus the smart-meter procurement schedule from another division. 70% × 6,000 = 4,200 FTE of work going away within 18 months."],
+["Billing & Customer Admin",4800,48,"I","Inferred: by analogy with task content (data entry/reconciliation); not yet validated against HRIS data. Plausible range 38–58%."],
+["Back-office Finance & HR Admin",3900,42,"I","Inferred from regional job descriptions; 45% blank skill fields limit accuracy."],
+["Procurement & Logistics Admin",2600,35,"A","Assumed: comparable-industry benchmark, no Client data yet."],
+["Network Operations & Dispatch",5200,28,"I","Inferred: dispatch is partly AI-assisted, field decisions stay human."],
+["Engineering & Planning",4100,22,"A","Assumed: AI acts as a design assistant, not a replacement."],
+["Generation O&M",12500,14,"I","Inferred: physical work under safety regulation; low exposure."]];
+const L={T:"Measured",I:"Inferred",A:"Assumed"};
+const P=[["Smart-meter install & commissioning",900,"#0f7c7c"],["IoT / network field maintenance",700,"#2f9e9e"],["Grid inspection & asset care",800,"#6bbcbc"],["Revenue assurance (non-technical loss)",400,"#c98a00"],["Field data & AI-ops supervision",200,"#e3b341"]];
+let cap=P.map(x=>x[1]),vol=400,sel=0,ps=0,tab=0;
+const PE=[
+["Budi S.","EMP-48213","Senior Meter Reader","G4","West Java","Smart-meter installation",78,"Medium",[["Meter installation",3,"LMS certificate + 2024–25 appraisal","T"],["Electrical safety (K3)",3,"Certificate + 2025 field audit","T"],["Network fault diagnosis",2,"LMS course category only","I"],["Basic data analytics",1,"Blank skill field","A"]]],
+["Sari W.","EMP-50122","Meter Technician II","G4","Central Java","IoT / network maintenance",64,"Low",[["Meter installation",2,"One signal: 2025 manager appraisal","I"],["Data communication networks",1,"Blank skill field","A"],["Electrical safety (K3)",3,"Certificate + 2024–25 performance","T"]]],
+["Agus P.","EMP-51907","Senior Technician II","G5","North Sumatra","Grid inspection",85,"High",[["Grid asset inspection",4,"SKKNI certification + 3 work assessments","T"],["Network fault diagnosis",3,"2024–25 appraisal + course","T"],["Field data reporting",2,"Manager endorsement","I"]]],
+["Rina M.","EMP-47770","Field Collections Officer","G3","Banten","Revenue assurance",58,"Low",[["Consumption anomaly detection",1,"Blank skill field","A"],["Customer communication",3,"2024–25 appraisal","I"]]],
+["Hendra L.","EMP-46031","Meter Reading Foreman","G5","East Java","Field data & AI-ops supervision",81,"High",[["Field team supervision",4,"2024–25 appraisal + 2 assessments","T"],["Data quality control",3,"2025 quality audit + course","T"],["Basic data analytics",2,"Manager endorsement","I"]]]];
+const D={T:["The Director may decide: pilot placement on this pathway, with a 90-day review.","The Director may not decide: any exit decision based on this score."],I:["The Director may decide: invite to a practical assessment and start-up training.","The Director may not decide: final placement or any negative appraisal."],A:["The Director may decide: request that the data be completed or an assessment run.","The Director may not decide: anything about this person."]};
+const $=s=>document.querySelector(s),fm=n=>n.toLocaleString("en-US");
+function nav(){$("#nav").innerHTML=["1 · Exposure map","2 · Redeployment pathways","3 · Capability passport"].map((t,i)=>`<button class="${i==tab?"on":""}" onclick="go(${i})">${t}</button>`).join("")}
+function go(i){tab=i;nav();[v1,v2,v3][i]();scrollTo(0,0)}
+function v1(){const f=F[sel];$("#m").innerHTML=`<h1>Which work is most exposed to AI?</h1><p class="sub">The Director's question: "Who will the next wave of AI displace?" Every bar carries a label for how certain the number is. Only one job family is measured.</p>
+<div class="grid"><div class="card"><div class="k" style="padding:0 8px 6px">Job family · automation exposure over 18–36 months · people</div>${F.map((x,i)=>`<div class="row ${i==sel?"on":""}" onclick="sel=${i};v1()"><span>${x[0]}</span><div class="bar"><i style="width:${x[2]}%;${x[3]=="T"?"":"opacity:.45"}"></i></div><b>${x[2]}%</b><span class="bd b-${x[3]}">${L[x[3]]}</span></div>`).join("")}<p class="k" style="padding:8px">Other ~12,900 employees: not yet mapped (Day 60).</p></div>
+<div class="card"><div class="k">What this number rests on</div><h3 style="margin:4px 0">${f[0]}</h3><div class="big">${fm(f[1])} <span class="k">people</span></div><p>${f[4]}</p><p class="k">Measured = Client data exists. Inferred = derived from partial data. Assumed = outside benchmark.</p>${sel==0?`<button class="p" onclick="go(1)">See what happens to these 4,200 FTE →</button>`:""}</div></div>`}
+function calc(){const r=cap.reduce((a,b)=>a+b,0),att=360,rel=r*.7+vol+att,ben=rel*.12,cost=r*.015+vol*.2+13.5;return{r,att,ben,cost,res:4200-r-vol-att,net:ben*.5-cost}}
+function v2(){const c=calc();const seg=[...P.map((p,i)=>[p[0],cap[i],p[2]]),["Natural attrition",c.att,"#8a9aa2"],["Voluntary early retirement",vol,"#5b6b73"],["Not yet absorbed",Math.max(c.res,0),"#b3402f"]];
+$("#m").innerHTML=`<div class="note"><b>Titles, grades and contracts do not change.</b> Redeployment adds a <i>domain + skill portfolio</i> layer on top of existing positions: no layoffs, and no replacement of SAP or Oracle.</div><h1>4,200 FTE of work is going away. Where does it move?</h1><p class="sub">Drag each pathway's capacity. Watch the unabsorbed remainder and the cost impact update live.</p>
+<div class="card"><div class="stack">${seg.map(s=>`<div style="width:${s[1]/42}%;background:${s[2]}" title="${s[0]}: ${fm(s[1])}"></div>`).join("")}</div><div class="leg">${seg.map(s=>`<span><s style="background:${s[2]}"></s>${s[0]} ${fm(s[1])}</span>`).join("")}</div></div>
+<div class="grid" style="margin-top:20px"><div class="card">${P.map((p,i)=>`<div class="sl"><span>${p[0]}</span><input type="range" min="0" max="1500" step="50" value="${cap[i]}" oninput="cap[${i}]=+this.value;v2()"><b>${fm(cap[i])}</b></div>`).join("")}<div class="sl"><span>Early retirement (voluntary)</span><input type="range" min="0" max="800" step="50" value="${vol}" oninput="vol=+this.value;v2()"><b>${fm(vol)}</b></div><p class="k">Pathway capacity = estimated real vacancies over 18 months (assumption, to be validated with procurement in Day 60).</p></div>
+<div class="card"><div class="k">Not yet absorbed</div><div class="big ${c.res>0?"rd":"g"}">${fm(Math.max(c.res,0))} FTE</div><p class="k">${c.res>0?"Transition track with extended training, not layoffs.":"All displaced work is absorbed."}</p><hr style="border:0;border-top:1px solid var(--line)"><table><tr><td>Programme cost</td><td><b>Rp ${c.cost.toFixed(1)}B</b></td></tr><tr><td>Run-rate benefit / year</td><td><b>Rp ${c.ben.toFixed(1)}B</b></td></tr><tr><td>Year-1 net (50% ramp)</td><td><b class="${c.net>=0?"g":"rd"}">Rp ${c.net.toFixed(1)}B</b></td></tr></table><p class="k">Assumptions: fully loaded cost Rp120 mn/FTE/year; 70% of redeployments fill real vacancies; reskilling Rp15 mn/person; early retirement Rp200 mn. No payroll data used.</p><button class="p" onclick="go(2)">Who are these people? →</button></div></div>`}
+function v3(){const p=PE[ps];$("#m").innerHTML=`<h1>What each placement rests on</h1><p class="sub">Every skill level shows its source and how certain it is. The system only allows decisions proportional to the strength of the signal.</p><div class="grid" style="grid-template-columns:300px 1fr"><div>${PE.map((x,i)=>`<div class="pl ${i==ps?"on":""}" onclick="ps=${i};v3()"><b>${x[0]}</b> <span class="k">${x[1]}</span><br><span class="k">${x[2]} · ${x[3]} · ${x[4]}</span></div>`).join("")}</div>
+<div class="card"><div class="k">Official position (unchanged)</div><b>${p[2]} · Grade ${p[3]}</b><div class="k" style="margin-top:12px">Suggested pathway</div><div class="big" style="font-size:20px">${p[5]}</div><div class="k">Fit ${p[6]}% · confidence <b>${p[7]}</b> (based on core skills at level ≥2)</div>
+<table style="margin-top:14px"><tr><th>Skill</th><th>Level</th><th>Source</th><th></th></tr>${p[8].map(s=>`<tr><td>${s[0]}</td><td>L${s[1]}</td><td>${s[2]}</td><td><span class="bd b-${s[3]}">${L[s[3]]}</span></td></tr>`).join("")}</table>
+${(()=>{const q=p[8].filter(s=>s[1]>=2),w=q.some(s=>s[3]=="A")?"A":q.some(s=>s[3]=="I")?"I":"T";return `<div class="ok">${D[w][0]}</div><div class="no">${D[w][1]}</div>`})()}<p class="k">Measured = ≥2 independent post-2023 signals · Inferred = 1 signal · Assumed = blank field. Pre-2023 performance data is not used.</p></div></div>`}
+go(0)
+</script></html>
